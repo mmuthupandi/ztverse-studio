@@ -1,4 +1,3 @@
-import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Vision from "@/components/Vision";
 import PinnedScrollytelling, { PanelData } from "@/components/PinnedScrollytelling";
@@ -30,7 +29,6 @@ const scrollyPanels: PanelData[] = [
 export default function Home() {
   return (
     <main>
-      <Nav />
       <Hero />
       <Vision />
       <PinnedScrollytelling panels={scrollyPanels} />

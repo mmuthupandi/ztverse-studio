@@ -16,7 +16,7 @@ interface ScrollFloatProps {
   scrollStart?: string;
   scrollEnd?: string;
   stagger?: number;
-  scrub?: boolean | number;
+  scrub?: boolean;
 }
 
 const ScrollFloat: React.FC<ScrollFloatProps> = ({
@@ -29,59 +29,64 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
   scrollStart = 'center bottom+=50%',
   scrollEnd = 'bottom bottom-=40%',
   stagger = 0.03,
-  scrub = true
+  scrub = false
 }) => {
-  const containerRef = useRef<HTMLHeadingElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const splitText = useMemo(() => {
     const text = typeof children === 'string' ? children : '';
     return text.split('').map((char, index) => (
-      <span className="inline-block word" key={index}>
+      <span 
+        key={index} 
+        className="inline-block" 
+        style={{ 
+          opacity: 0, 
+          transform: 'translateY(50px) translateZ(-50px) rotateX(-90deg)',
+          transformOrigin: '50% 50% -50px'
+        }}
+      >
         {char === ' ' ? '\u00A0' : char}
       </span>
     ));
   }, [children]);
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
+    if (!containerRef.current) return;
+    const chars = containerRef.current.querySelectorAll('span');
 
-    const scroller = scrollContainerRef && scrollContainerRef.current ? scrollContainerRef.current : window;
-
-    const charElements = el.querySelectorAll('.inline-block');
-
-    gsap.fromTo(
-      charElements,
-      {
-        willChange: 'opacity, transform',
-        opacity: 0,
-        yPercent: 120,
-        scaleY: 2.3,
-        scaleX: 0.7,
-        transformOrigin: '50% 0%'
-      },
-      {
+    const ctx = gsap.context(() => {
+      gsap.to(chars, {
+        opacity: 1,
+        y: 0,
+        z: 0,
+        rotateX: 0,
         duration: animationDuration,
         ease: ease,
-        opacity: 1,
-        yPercent: 0,
-        scaleY: 1,
-        scaleX: 1,
         stagger: stagger,
         scrollTrigger: {
-          trigger: el,
-          scroller,
+          trigger: containerRef.current,
+          scroller: scrollContainerRef?.current || window,
           start: scrollStart,
           end: scrollEnd,
           scrub: scrub
         }
-      }
-    );
-  }, [scrollContainerRef, animationDuration, ease, scrollStart, scrollEnd, stagger, scrub]);
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [animationDuration, ease, scrollStart, scrollEnd, stagger, scrub, scrollContainerRef]);
 
   return (
-    <h2 ref={containerRef} className={`my-5 overflow-hidden ${containerClassName}`}>
-      <span className={`inline-block text-[clamp(1.6rem,4vw,3rem)] leading-[1.5] ${textClassName}`}>{splitText}</span>
+    <h2
+      ref={containerRef}
+      className={`my-5 overflow-hidden ${containerClassName}`}
+    >
+      <span
+        className={`inline-block ${textClassName}`}
+        style={{ perspective: "1000px" }}
+      >
+        {splitText}
+      </span>
     </h2>
   );
 };

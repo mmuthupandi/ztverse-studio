@@ -8,19 +8,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#0A0A12",
-        surface: "#12121C",
-        surface2: "#151522",
-        border: "rgba(255,255,255,0.07)",
-        muted: "#8C8AA0",
-        ink: "#F4F3FA",
+        bg: "#F8FAFC",
+        surface: "#FFFFFF",
+        primary: "#1E7BF6",
+        secondary: "#5E7F6E",
+        accent: "#A8C3B0",
+        border: "#E2E8F0",
+        muted: "#6B7280",
+        ink: "#24313D",
         violet: "#7C6BFF",
         violetDeep: "#5B4CE0",
         cyan: "#29F1D9",
       },
       fontFamily: {
-        display: ["var(--font-space-grotesk)", "sans-serif"],
+        display: ["var(--font-inter)", "sans-serif"],
         body: ["var(--font-inter)", "sans-serif"],
+        serif: ["var(--font-playfair)", "serif"],
         mono: ["var(--font-jetbrains)", "monospace"],
       },
       keyframes: {

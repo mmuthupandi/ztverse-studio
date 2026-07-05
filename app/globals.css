@@ -7,42 +7,42 @@ html {
 }
 
 body {
-  background: #0a0a12;
-  color: #f4f3fa;
+  background: #F8FAFC;
+  color: #24313D;
 }
 
 .eyebrow {
   font-family: var(--font-jetbrains), monospace;
   font-size: 12px;
   letter-spacing: 0.14em;
-  color: #29f1d9;
+  color: #5E7F6E;
   text-transform: uppercase;
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #7c6bff, #29f1d9);
+  background: linear-gradient(135deg, #1E7BF6, #5E7F6E);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #7c6bff, #5b4ce0);
+  background: #1E7BF6;
   color: #fff;
   transition: transform 0.25s, box-shadow 0.25s;
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(124, 107, 255, 0.4);
+  box-shadow: 0 8px 30px rgba(30, 123, 246, 0.4);
 }
 
 .btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(36, 49, 61, 0.14);
   transition: border-color 0.25s, background 0.25s;
 }
 .btn-ghost:hover {
-  border-color: #29f1d9;
-  background: rgba(41, 241, 217, 0.06);
+  border-color: #A8C3B0;
+  background: rgba(168, 195, 176, 0.06);
 }
 
 .card-hover {
@@ -51,8 +51,8 @@ body {
 }
 .card-hover:hover {
   transform: translateY(-6px);
-  border-color: rgba(124, 107, 255, 0.4);
-  background: #151522;
+  border-color: rgba(30, 123, 246, 0.4);
+  background: #FFFFFF;
 }
 
 @media (prefers-reduced-motion: reduce) {
